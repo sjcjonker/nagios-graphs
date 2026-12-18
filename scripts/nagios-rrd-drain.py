@@ -34,9 +34,11 @@ def drain(spool: Path, importer: Path, destination: Path, rrdtool: str) -> tuple
             raise ValueError("spool backlog exceeds safe limit")
         for path in entries:
             if path.is_symlink() or not path.is_file():
+                print(f"Nagios RRD spool: invalid batch file {path.name}", file=sys.stderr)
                 failures += 1
                 continue
             if path.stat().st_size > MAX_BATCH_BYTES:
+                print(f"Nagios RRD spool: batch {path.name} exceeds safety limit", file=sys.stderr)
                 failures += 1
                 continue
             outcome = subprocess.run(
@@ -44,6 +46,12 @@ def drain(spool: Path, importer: Path, destination: Path, rrdtool: str) -> tuple
                 capture_output=True, text=True, timeout=120,
             )
             if outcome.returncode:
+                print(f"Nagios RRD spool: import failed for {path.name} (exit {outcome.returncode})",
+                      file=sys.stderr)
+                if outcome.stdout:
+                    print(outcome.stdout.rstrip(), file=sys.stderr)
+                if outcome.stderr:
+                    print(outcome.stderr.rstrip(), file=sys.stderr)
                 failures += 1
                 # Stop on the first failure to retain ordering.
                 break

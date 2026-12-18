@@ -16,6 +16,7 @@ import argparse
 import math
 import re
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -140,16 +141,22 @@ def import_batch(source: Path, destination: Path, rrdtool: str = "rrdtool") -> t
         raise ValueError("batch exceeds safety limit")
     imported = rejected = 0
     with source.open(encoding="utf-8", errors="replace") as data:
-        for raw in data:
+        for line_number, raw in enumerate(data, 1):
             if len(raw) > MAX_LINE_LENGTH:
+                print(f"{source.name}:{line_number}: line exceeds safety limit", file=sys.stderr)
                 rejected += 1
+                continue
+            # Empty separators contain no samples and are safe to ignore.
+            if not raw.strip():
                 continue
             parts = raw.rstrip("\n").split("\t", 3)
             if len(parts) != 4:
+                print(f"{source.name}:{line_number}: expected four tab-separated fields", file=sys.stderr)
                 rejected += 1
                 continue
             epoch, host, service, perf = parts
             if not epoch.isdigit() or len(epoch) > 11:
+                print(f"{source.name}:{line_number}: invalid timestamp", file=sys.stderr)
                 rejected += 1
                 continue
             timestamp = int(epoch)
@@ -184,6 +191,12 @@ def import_batch(source: Path, destination: Path, rrdtool: str = "rrdtool") -> t
                     if (last.returncode != 0 or not last.stdout.strip().isdigit()
                             or int(last.stdout.strip()) < timestamp
                             or "illegal attempt to update" not in proc.stderr.lower()):
+                        print(f"{source.name}:{line_number}: RRD update failed for "
+                              f"{path.name} at {timestamp}: {proc.stderr.strip() or f'exit {proc.returncode}'}",
+                              file=sys.stderr)
+                        if last.returncode != 0:
+                            print(f"RRD last failed for {path.name}: "
+                                  f"{last.stderr.strip() or f'exit {last.returncode}'}", file=sys.stderr)
                         rejected += 1
     return imported, rejected
 

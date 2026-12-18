@@ -38,7 +38,9 @@ class RRDSpoolEndToEnd(unittest.TestCase):
             source = spool / "service-perfdata"
             source.write_text(
                 "1791828000\tserver01\tTemperature\ttemperature_c=1.1\n"
-                "1791828060\tserver01\tTemperature\ttemperature_c=1.3\n",
+                "\n"
+                "1791828060\tserver01\tTemperature\ttemperature_c=1.3\n"
+                "  \t\n",
                 encoding="utf-8",
             )
             archived = seal.seal(source, spool)
