@@ -102,3 +102,7 @@ or broader compatibility testing.
 
 Copyright Stijn Jonker and contributors. GPL-3.0-or-later; see [LICENSE](LICENSE).
 
+## Upstream references
+
+- [RRDtool documentation](https://www.rrdtool.org/rrdtool/doc/index.en.html)
+- [Nagios Core](https://www.nagios.org/projects/nagios-core/)
