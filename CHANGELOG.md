@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.3.0
+
+- Ignore empty and whitespace-only RRD batch lines without relaxing validation of nonempty records.
+- Include rejected record reasons, line numbers and failed RRD update diagnostics in importer output.
+- Report batch failure details in the systemd journal; retain failed batches and retry behavior.
+- Add spool and real-RRD regression tests.
+
+Upgrade: follow the existing installation guide. Stop the drain timer and allow active processing to finish before reinstalling the importer and drainer with mode 0755. Existing RRDs and catalog are retained.
+
 ## v0.2.1 (2026-11-21)
 
 ### Security and maintenance
