@@ -22,6 +22,10 @@ An administrator-owned JSON catalog declares exact allowed metrics, archive iden
 graph lines, units, conversions, signed values, dual axes and gap overlays.
 Missing or invalid configuration fails closed; there is no built-in host catalog.
 
+## Release v0.3.0
+
+Improved RRD batch validation and failure diagnostics. See [changelog](CHANGELOG.md). Existing archives and configuration are retained.
+
 ## Release v0.2.1
 
 This maintenance release restricts the drain service's writable paths and
