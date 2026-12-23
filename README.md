@@ -90,8 +90,8 @@ node tests/test_nagios_rrd_hover.js
 ```
 
 Real-RRD tests skip locally without `rrdtool`. Every code PR installs it in
-GitHub Actions and runs the full Python and interaction suites, including the
-staged installation smoke test.
+GitHub Actions and runs the full Python and interaction suites. Manual dispatch
+also runs the staged installation smoke test.
 
 ## License and authorship
 
