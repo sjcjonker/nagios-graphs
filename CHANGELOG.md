@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.3.1
+
+- Administrative maintenance: pin the checkout action and run the staged installation smoke test on manual dispatch. The Python, JavaScript and real-RRD checks remain unchanged. No runtime changes.
+
 ## v0.3.0
 
 - Ignore empty and whitespace-only RRD batch lines without relaxing validation of nonempty records.
